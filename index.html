@@ -1,1 +1,831 @@
- <!DOCTYPE html> 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff5f8">
+<title>Crafty Signs | Custom Acrylic & Neon Signs</title>
+<meta name="description" content="Custom acrylic business logos and personalized neon signs. Made with love in Houston, Texas.">
+
+<style>
+:root {
+  --pink: #e8a6c3;
+  --dark-pink: #c76d98;
+  --light-pink: #fff1f6;
+  --black: #252126;
+  --gray: #777078;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--black);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  width: min(1150px, 90%);
+  margin: auto;
+}
+
+header {
+  background: rgba(255,255,255,.96);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #f1e7ec;
+}
+
+.nav {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--dark-pink);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-links a:hover {
+  color: var(--dark-pink);
+}
+
+.menu-button {
+  display: none;
+  background: none;
+  border: 0;
+  font-size: 26px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--black);
+  color: white;
+  padding: 13px 24px;
+  border-radius: 30px;
+  border: none;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: var(--dark-pink);
+  transform: translateY(-2px);
+}
+
+.btn-pink {
+  background: var(--dark-pink);
+}
+
+.hero {
+  background: linear-gradient(120deg, #fff1f6, #fff 65%);
+  padding: 85px 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.eyebrow {
+  color: var(--dark-pink);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 1.08;
+  margin: 18px 0;
+  letter-spacing: -2px;
+}
+
+.hero h1 span {
+  color: var(--dark-pink);
+}
+
+.hero p {
+  color: var(--gray);
+  max-width: 480px;
+  margin-bottom: 27px;
+  font-size: 16px;
+}
+
+.hero-art {
+  min-height: 350px;
+  background: #f8dce8;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-art::before {
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  background: #ffffff;
+  border-radius: 50%;
+  opacity: .4;
+}
+
+.hero-art-inner {
+  position: relative;
+  z-index: 1;
+  border: 2px solid white;
+  padding: 45px 25px;
+  border-radius: 16px;
+  width: 100%;
+}
+
+.hero-art-inner strong {
+  display: block;
+  font-size: clamp(30px, 5vw, 48px);
+  color: white;
+  text-shadow: 0 0 8px #fff, 0 0 22px #e34c9b;
+}
+
+.hero-art-inner small {
+  color: #9c5278;
+  letter-spacing: 4px;
+}
+
+section {
+  padding: 80px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-title h2 {
+  font-size: 36px;
+  letter-spacing: -1px;
+  margin: 8px 0;
+}
+
+.section-title p {
+  color: var(--gray);
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.product-card {
+  border: 1px solid #f0e3e9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: white;
+}
+
+.product-image {
+  height: 260px;
+  background: linear-gradient(135deg, #f9e1eb, #f5edf1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.product-image .sample {
+  background: white;
+  border-radius: 12px;
+  padding: 40px 25px;
+  font-size: 27px;
+  font-weight: 800;
+  box-shadow: 0 10px 35px #cdaabb55;
+  text-align: center;
+}
+
+.product-info {
+  padding: 25px;
+}
+
+.product-info h3 {
+  font-size: 21px;
+  margin-bottom: 7px;
+}
+
+.product-info p {
+  color: var(--gray);
+  margin-bottom: 17px;
+}
+
+.creator-section {
+  background: #fff5f8;
+}
+
+.creator {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: start;
+}
+
+.creator-panel, .preview-panel {
+  background: white;
+  padding: 28px;
+  border-radius: 18px;
+  border: 1px solid #f0e1e8;
+}
+
+.creator-panel h3, .preview-panel h3 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.field {
+  margin-bottom: 19px;
+}
+
+.field label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.field input, .field select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e5d9df;
+  border-radius: 9px;
+  background: white;
+  color: var(--black);
+}
+
+.color-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.color-choice {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #ddd;
+  cursor: pointer;
+}
+
+.color-choice.active {
+  outline: 2px solid var(--dark-pink);
+  outline-offset: 3px;
+}
+
+.preview-screen {
+  min-height: 300px;
+  border-radius: 13px;
+  background: #17151d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.neon-preview {
+  color: #ff78cb;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  text-shadow:
+    0 0 5px currentColor,
+    0 0 12px currentColor,
+    0 0 25px currentColor,
+    0 0 45px currentColor;
+  font-family: cursive;
+  transition: .2s;
+}
+
+.preview-note {
+  color: var(--gray);
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.gallery-item {
+  min-height: 210px;
+  background: #f6e6ed;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.how-section {
+  background: #fff;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.step {
+  padding: 25px;
+  border: 1px solid #f0e1e8;
+  border-radius: 15px;
+}
+
+.step-number {
+  color: var(--dark-pink);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.step h3 {
+  margin: 10px 0;
+}
+
+.step p {
+  color: var(--gray);
+}
+
+.contact {
+  background: var(--black);
+  color: white;
+  text-align: center;
+}
+
+.contact p {
+  color: #ddd;
+  margin: 12px 0 25px;
+}
+
+footer {
+  background: #17151a;
+  color: #ccc;
+  padding: 25px 0;
+  text-align: center;
+  font-size: 13px;
+}
+
+footer a {
+  color: #f3a9cb;
+}
+
+@media(max-width: 750px) {
+  .nav {
+    flex-wrap: wrap;
+    padding: 15px 0;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: 15px 0;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .hero {
+    padding: 55px 0;
+  }
+
+  .hero-grid, .creator {
+    grid-template-columns: 1fr;
+  }
+
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 60px 0;
+  }
+
+  .hero-art {
+    min-height: 260px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home">Crafty <span>Signs.</span></a>
+
+    <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#creator">Neon Creator</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div>
+      <div class="eyebrow">Custom signs made for your business</div>
+
+      <h1>Make your brand <span>stand out.</span></h1>
+
+      <p>
+        Custom acrylic logos and personalized neon signs
+        designed to make your business shine.
+        Made with love in Houston, Texas.
+      </p>
+
+      <a href="#products" class="btn btn-pink">Explore Our Signs</a>
+      <a href="#contact" class="btn">Get a Quote</a>
+    </div>
+
+    <div class="hero-art">
+      <div class="hero-art-inner">
+        <strong>YOUR LOGO</strong>
+        <small>MADE TO SHINE</small>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="products">
+  <div class="container">
+
+    <div class="section-title">
+      <div class="eyebrow">What we create</div>
+      <h2>Our Products</h2>
+      <p>Custom signs made to bring your ideas to life.</p>
+    </div>
+
+    <div class="products">
+
+      <article class="product-card">
+        <div class="product-image">
+          <div class="sample">YOUR LOGO</div>
+        </div>
+        <div class="product-info">
+          <h3>Custom Acrylic Logo Signs</h3>
+          <p>
+            Personalized acrylic business logos,
+            layered designs and optional backlighting.
+          </p>
+          <a href="#contact" class="btn btn-pink">Request a Quote</a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <div class="product-image">
+          <div class="sample" style="color:#e65ba9;">
+            NEON SIGN
+          </div>
+        </div>
+        <div class="product-info">
+          <h3>Custom Neon Signs</h3>
+          <p>
+            Personalized neon signs for businesses,
+            events, parties and special spaces.
+          </p>
+          <a href="#creator" class="btn btn-pink">Create Your Sign</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="creator-section" id="creator">
+  <div class="container">
+
+    <div class="section-title">
+      <div class="eyebrow">Design your own sign</div>
+      <h2>Neon Sign Creator</h2>
+      <p>Try your ideas and see a preview of your custom neon sign.</p>
+    </div>
+
+    <div class="creator">
+
+      <div class="creator-panel">
+        <h3>Customize Your Sign</h3>
+
+        <div class="field">
+          <label for="neonText">Your Text</label>
+          <input
+            id="neonText"
+            type="text"
+            maxlength="35"
+            placeholder="Type your text here"
+            value="Your Sign"
+          >
+        </div>
+
+        <div class="field">
+          <label for="fontStyle">Font Style</label>
+          <select id="fontStyle">
+            <option value="cursive">Script</option>
+            <option value="Arial, sans-serif">Modern</option>
+            <option value="Georgia, serif">Classic</option>
+            <option value="monospace">Minimal</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Neon Color</label>
+          <div class="color-options">
+            <button class="color-choice active" data-color="#ff78cb" style="background:#ff78cb" aria-label="Pink"></button>
+            <button class="color-choice" data-color="#ffffff" style="background:#fff" aria-label="White"></button>
+            <button class="color-choice" data-color="#ff3030" style="background:#ff3030" aria-label="Red"></button>
+            <button class="color-choice" data-color="#40eaff" style="background:#40eaff" aria-label="Blue"></button>
+            <button class="color-choice" data-color="#68ff9a" style="background:#68ff9a" aria-label="Green"></button>
+            <button class="color-choice" data-color="#ffe45c" style="background:#ffe45c" aria-label="Yellow"></button>
+            <button class="color-choice" data-color="#bd8cff" style="background:#bd8cff" aria-label="Purple"></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="signSize">Approximate Size</label>
+          <select id="signSize">
+            <option>Small</option>
+            <option>Medium</option>
+            <option>Large</option>
+            <option>Custom Size</option>
+          </select>
+        </div>
+
+        <button class="btn btn-pink" id="quoteButton" style="width:100%">
+          Request My Neon Quote
+        </button>
+
+        <p class="preview-note">
+          This is a visual preview only. Final pricing depends on
+          size, design and production requirements.
+        </p>
+      </div>
+
+      <div class="preview-panel">
+        <h3>Your Preview</h3>
+
+        <div class="preview-screen">
+          <div class="neon-preview" id="neonPreview">
+            Your Sign
+          </div>
+        </div>
+
+        <p class="preview-note">
+          Customize your text, font and color to explore your design.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+
+    <div class="section-title">
+      <div class="eyebrow">Our work</div>
+      <h2>Made With Love</h2>
+      <p>A little inspiration for your next custom sign.</p>
+    </div>
+
+    <div class="gallery">
+      <div class="gallery-item">ACRYLIC LOGOS</div>
+      <div class="gallery-item">CUSTOM DESIGNS</div>
+      <div class="gallery-item">NEON SIGNS</div>
+      <div class="gallery-item">BUSINESS SIGNS</div>
+      <div class="gallery-item">BACKLIT LOGOS</div>
+      <div class="gallery-item">MADE FOR YOU</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="how-section">
+  <div class="container">
+
+    <div class="section-title">
+      <div class="eyebrow">Simple process</div>
+      <h2>How It Works</h2>
+    </div>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-number">01</div>
+        <h3>Share Your Idea</h3>
+        <p>Send us your logo, inspiration or custom design idea.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">02</div>
+        <h3>Approve Your Design</h3>
+        <p>We prepare your design and confirm the details with you.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">03</div>
+        <h3>Made Just For You</h3>
+        <p>Your custom sign is created with care and attention to detail.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="eyebrow">Let's create something special</div>
+    <h2 style="font-size:36px;margin-top:10px;">Ready to make your brand shine?</h2>
+    <p>Contact us to start your custom sign project.</p>
+
+    <a
+      href="https://www.instagram.com/Craftysignstx/"
+      target="_blank"
+      rel="noopener"
+      class="btn btn-pink"
+    >
+      Message Us on Instagram
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>© <span id="year"></span> Crafty Signs. All Rights Reserved.</p>
+    <p>Made with love in Houston, Texas.</p>
+    <p>
+      <a href="https://www.instagram.com/Craftysignstx/"
+         target="_blank" rel="noopener">
+        @Craftysignstx
+      </a>
+    </p>
+  </div>
+</footer>
+
+<script>
+const menuButton = document.getElementById("menuButton");
+const navLinks = document.getElementById("navLinks");
+
+menuButton.addEventListener("click", () => {
+  navLinks.classList.toggle("show");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("show");
+  });
+});
+
+const neonText = document.getElementById("neonText");
+const neonPreview = document.getElementById("neonPreview");
+const fontStyle = document.getElementById("fontStyle");
+const signSize = document.getElementById("signSize");
+const colorButtons = document.querySelectorAll(".color-choice");
+
+let selectedColor = "#ff78cb";
+
+function updatePreview() {
+  neonPreview.textContent = neonText.value.trim() || "Your Sign";
+  neonPreview.style.fontFamily = fontStyle.value;
+  neonPreview.style.color = selectedColor;
+  neonPreview.style.textShadow = `
+    0 0 5px ${selectedColor},
+    0 0 12px ${selectedColor},
+    0 0 25px ${selectedColor},
+    0 0 45px ${selectedColor}
+  `;
+
+  const size = signSize.value;
+
+  neonPreview.style.fontSize =
+    size === "Small" ? "28px" :
+    size === "Medium" ? "40px" :
+    size === "Large" ? "52px" : "40px";
+}
+
+neonText.addEventListener("input", updatePreview);
+fontStyle.addEventListener("change", updatePreview);
+signSize.addEventListener("change", updatePreview);
+
+colorButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    colorButtons.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    selectedColor = button.dataset.color;
+    updatePreview();
+  });
+});
+
+document.getElementById("quoteButton").addEventListener("click", () => {
+  const message =
+    "Hi Crafty Signs! I would like a quote for a custom neon sign. " +
+    "Text: " + (neonText.value || "Not specified") +
+    ". Color: " + selectedColor +
+    ". Font: " + fontStyle.options[fontStyle.selectedIndex].text +
+    ". Size: " + signSize.value + ".";
+
+  const instagram =
+    "https://www.instagram.com/Craftysignstx/";
+
+  const whatsappMessage = encodeURIComponent(message);
+
+  // Opens Instagram for the customer to send their design inquiry.
+  window.open(instagram, "_blank", "noopener");
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+updatePreview();
+</script>
+
+</body>
+</html>
+
